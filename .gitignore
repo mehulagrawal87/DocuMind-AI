@@ -1,0 +1,23 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+langchain_env/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.*
+data/.user_settings.json
+
+# Runtime / Generated Data
+data/tmp/
+data/vector_stores/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
