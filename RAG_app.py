@@ -93,9 +93,11 @@ PROVIDER_INFO = {
         "short": "Google",
         "key_label": "Google API Key - [Get an API key](https://aistudio.google.com/app/apikey)",
         "models": [
+            "gemini-2.5-flash-lite",
+            "gemini-2.5-flash",
             "gemini-3.5-flash-lite",
             "gemini-3.8-flash",
-            "gemini-3-flash",
+            "gemini-3-flash-preview",
             "gemini-3.1-flash-lite",
         ],
         "caption": "Gemini models & gemini-embedding-001",
@@ -260,6 +262,10 @@ def init_session_state():
     for key, val in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = val
+
+    active_models = PROVIDER_INFO.get(st.session_state.provider_label, {}).get("models", [])
+    if active_models and st.session_state.selected_model not in active_models:
+        st.session_state.selected_model = active_models[0]
 
     if "messages" not in st.session_state:
         st.session_state.messages = [
@@ -994,6 +1000,7 @@ def select_embeddings_model():
         return GoogleGenerativeAIEmbeddings(
             model="models/gemini-embedding-001",
             google_api_key=st.session_state.google_api_key,
+            transport="rest",
         )
     if st.session_state.LLM_provider == "HuggingFace":
         return HuggingFaceInferenceAPIEmbeddings(
@@ -1147,6 +1154,7 @@ def _build_llm(temperature, top_p=None):
             model=st.session_state.selected_model,
             temperature=temperature,
             convert_system_message_to_human=True,
+            transport="rest",
         )
     return HuggingFaceHub(
         repo_id=st.session_state.selected_model,
