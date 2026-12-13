@@ -1,39 +1,86 @@
-# RAG chatbot powered by 🔗 Langchain, OpenAI, Google Generative AI and Hugging Face 🤗
+# RAG Chatbot Powered by LangChain, OpenAI, Google Generative AI and Hugging Face 🤗
+
+< **[🚀 Live Demo – Try DocuMind AI](https://documind-ai99.streamlit.app/)**
 
 <div align="center">
-  <img src="https://github.com/AlaGrine/RAG_chatabot_with_Langchain/blob/main/data/docs/RAG_architecture.png" >
-  <figcaption>RAG architecture with Langchain components.</figcaption>
+  <img src="https://github.com/AlaGrine/RAG_chatabot_with_Langchain/blob/main/data/docs/RAG_architecture.png" alt="RAG Architecture">
+  <p>RAG architecture with LangChain components.</p>
 </div>
 
-## Project Overview <a name="overview"></a>
+## Project Overview
 
-Although Large Language Models (LLMs) are powerful and capable of generating creative content, they can produce outdated or incorrect information as they are trained on static data. To overcome this limitation, Retrieval Augmented Generation (RAG) systems can be used to connect the LLM to external data and obtain more reliable answers.
+Although Large Language Models (LLMs) are powerful and capable of generating creative content, they can produce outdated or incorrect information because they are trained on static data. To overcome this limitation, Retrieval-Augmented Generation (RAG) systems connect LLMs to external data sources to provide more relevant and reliable answers.
 
-The aim of this project is to build a RAG chatbot in Langchain powered by [OpenAI](https://platform.openai.com/overview), [Google Generative AI](https://ai.google.dev/?hl=en) and [Hugging Face](https://huggingface.co/) **APIs**. You can upload documents in txt, pdf, CSV, or docx formats and chat with your data. Relevant documents will be retrieved and sent to the LLM along with your follow-up questions for accurate answers.
+The aim of this project is to build a RAG chatbot using LangChain, powered by **OpenAI, Google Generative AI, and Hugging Face APIs**.
 
-Throughout this project, we examined each component of the RAG system from document loader to conversational retrieval chain. Additionally, we developed a user interface using [streamlit](https://streamlit.io/) application.
+You can upload documents in TXT, PDF, CSV, or DOCX formats and chat with your data. Relevant document chunks are retrieved and sent to the LLM along with your questions to generate context-aware responses.
 
-## Installation <a name="installation"></a>
+Throughout this project, we explore the different components of a RAG system, from document loaders to conversational retrieval chains. Additionally, we developed an interactive user interface using Streamlit.
 
-This project requires Python 3 and the following Python libraries installed:
+## Live Demo
 
-`langchain` ,`langchain-openai`, `langchain-google-genai`, `chromadb`, `streamlit`, `streamlit`
+Experience the deployed application here:
 
-The full list of requirements can be found in `requirements.txt`
+**[https://documind-ai99.streamlit.app/](https://documind-ai99.streamlit.app/)**
 
-## Instructions <a name="instructions"></a>
+## Installation
 
-To run the app locally:
+This project requires Python 3 and the following Python libraries:
 
-1. Create a virtual environment: `python -m venv langchain_env`
-2. Activate the virtual environment : `.\langchainenv\Scripts\activate` on Windows.
-3. Run the following command in the directory: `cd RAG_Chatabot_Langchain`
-4. Install the required dependencies `pip install -r requirements.txt`
-5. Start the app: `streamlit run RAG_app.py`
-6. In the sidebar, select the LLM provider (OpenAI, Google Generative AI or HuggingFace), choose an LLM (GPT-3.5, GPT-4, Gemini-pro or Mistral-7B-Instruct-v0.2), adjust its parameters, and insert your API keys.
-7. Create or load a Chroma vectorstore.
-8. Chat with your documents: ask questions and get 🤖 AI answers.
+- `langchain`
+- `langchain-openai`
+- `langchain-google-genai`
+- `chromadb`
+- `streamlit`
 
-## Blog post <a name="blog_post"></a>
+The complete list of dependencies can be found in `requirements.txt`.
 
-I wrote a blog post about this project. You can find it [here](https://medium.com/@alaeddine.grine/rag-chatbot-powered-by-langchain-openai-google-generative-ai-and-hugging-face-apis-6a9b9d7d59db)
+## Instructions
+
+To run the application locally:
+
+1. Create a virtual environment:
+
+   ```bash
+   python -m venv langchain_env
+   ```
+
+2. Activate the virtual environment on Windows:
+
+   ```bash
+   .\langchain_env\Scripts\activate
+   ```
+
+3. Navigate to the project directory:
+
+   ```bash
+   cd RAG_Chatabot_Langchain
+   ```
+
+4. Install the required dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Start the Streamlit application:
+
+   ```bash
+   streamlit run RAG_app.py
+   ```
+
+6. In the sidebar, select the LLM provider (OpenAI, Google Generative AI, or Hugging Face), choose an LLM (GPT-3.5, GPT-4, Gemini Pro, or Mistral-7B-Instruct-v0.2), adjust its parameters, and enter your API keys.
+
+7. Create or load a Chroma vector store.
+
+8. Upload your documents and start chatting with your data to receive AI-generated answers.
+
+## Blog Post
+
+I wrote a blog post explaining this project. You can find it here:
+
+[ RAG Chatbot Powered by LangChain, OpenAI, Google Generative AI and Hugging Face APIs](https://medium.com/@alaeddine.grine/rag-chatbot-powered-by-langchain-openai-google-generative-ai-and-hugging-face-apis-6a9b9d7d59db)
+
+---
+
+**Built with ❤️ using Python, LangChain, Streamlit, and ChromaDB.**
