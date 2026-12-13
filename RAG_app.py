@@ -194,10 +194,17 @@ def load_persisted_settings():
         "hf_api_key": "HUGGINGFACEHUB_API_TOKEN",
         "cohere_api_key": "COHERE_API_KEY",
     }
+    has_secrets_file = any(
+        p.exists()
+        for p in (
+            Path.home() / ".streamlit" / "secrets.toml",
+            Path(__file__).resolve().parent / ".streamlit" / "secrets.toml",
+        )
+    )
     for key, env_name in env_fallbacks.items():
         if not saved.get(key) and os.getenv(env_name):
             saved[key] = os.getenv(env_name, "")
-        if not saved.get(key):
+        if not saved.get(key) and has_secrets_file:
             try:
                 if env_name in st.secrets:
                     saved[key] = str(st.secrets[env_name])
